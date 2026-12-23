@@ -1,0 +1,125 @@
+================================================================================
+DETALJNI IZVJEŠTAJ - ML ANALIZA
+================================================================================
+
+RANGIRANJE MODELA PO F1 SCORE:
+----------------------------------------
+1. Voting Ensemble: F1=0.8809, Accuracy=0.8807, Precision=0.8818
+2. SVM: F1=0.8790, Accuracy=0.8788, Precision=0.8857
+3. Gradient Boosting: F1=0.8771, Accuracy=0.8769, Precision=0.8784
+4. Extra Trees: F1=0.8696, Accuracy=0.8693, Precision=0.8721
+5. Random Forest: F1=0.8657, Accuracy=0.8655, Precision=0.8667
+6. K-Nearest Neighbors: F1=0.8373, Accuracy=0.8371, Precision=0.8376
+7. Logistic Regression: F1=0.8315, Accuracy=0.8314, Precision=0.8315
+8. Decision Tree: F1=0.7949, Accuracy=0.7955, Precision=0.7952
+9. Naive Bayes: F1=0.7776, Accuracy=0.7784, Precision=0.7782
+
+NAJBOLJI MODEL: Voting Ensemble
+----------------------------------------
+F1 Score: 0.8809
+Accuracy: 0.8807
+Precision: 0.8818
+Recall: 0.8807
+Cross-Validation: 0.8422 ± 0.0082
+
+DETALJNA ANALIZA SVIH MODELA:
+================================================================================
+
+VOTING ENSEMBLE
+---------------
+Accuracy: 0.8807
+Precision: 0.8818
+Recall: 0.8807
+F1-Score: 0.8809
+Cross-Validation: 0.8422 ± 0.0082
+Confusion Matrix:
+  TN: 251, FP: 37
+  FN: 26, TP: 214
+
+SVM
+---
+Accuracy: 0.8788
+Precision: 0.8857
+Recall: 0.8788
+F1-Score: 0.8790
+Cross-Validation: 0.8492 ± 0.0088
+Confusion Matrix:
+  TN: 240, FP: 48
+  FN: 16, TP: 224
+
+GRADIENT BOOSTING
+-----------------
+Accuracy: 0.8769
+Precision: 0.8784
+Recall: 0.8769
+F1-Score: 0.8771
+Cross-Validation: 0.8408 ± 0.0037
+Confusion Matrix:
+  TN: 249, FP: 39
+  FN: 26, TP: 214
+
+EXTRA TREES
+-----------
+Accuracy: 0.8693
+Precision: 0.8721
+Recall: 0.8693
+F1-Score: 0.8696
+Cross-Validation: 0.8427 ± 0.0058
+Confusion Matrix:
+  TN: 244, FP: 44
+  FN: 25, TP: 215
+
+RANDOM FOREST
+-------------
+Accuracy: 0.8655
+Precision: 0.8667
+Recall: 0.8655
+F1-Score: 0.8657
+Cross-Validation: 0.8468 ± 0.0120
+Confusion Matrix:
+  TN: 247, FP: 41
+  FN: 30, TP: 210
+
+K-NEAREST NEIGHBORS
+-------------------
+Accuracy: 0.8371
+Precision: 0.8376
+Recall: 0.8371
+F1-Score: 0.8373
+Cross-Validation: 0.8334 ± 0.0108
+Confusion Matrix:
+  TN: 242, FP: 46
+  FN: 40, TP: 200
+
+LOGISTIC REGRESSION
+-------------------
+Accuracy: 0.8314
+Precision: 0.8315
+Recall: 0.8314
+F1-Score: 0.8315
+Cross-Validation: 0.8004 ± 0.0045
+Confusion Matrix:
+  TN: 243, FP: 45
+  FN: 44, TP: 196
+
+DECISION TREE
+-------------
+Accuracy: 0.7955
+Precision: 0.7952
+Recall: 0.7955
+F1-Score: 0.7949
+Cross-Validation: 0.7795 ± 0.0143
+Confusion Matrix:
+  TN: 240, FP: 48
+  FN: 60, TP: 180
+
+NAIVE BAYES
+-----------
+Accuracy: 0.7784
+Precision: 0.7782
+Recall: 0.7784
+F1-Score: 0.7776
+Cross-Validation: 0.7326 ± 0.0189
+Confusion Matrix:
+  TN: 237, FP: 51
+  FN: 66, TP: 174

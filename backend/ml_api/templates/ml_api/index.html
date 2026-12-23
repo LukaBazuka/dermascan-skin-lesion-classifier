@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermaScan AI - Analiza madeža</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+        }
+        
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid #6366f1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            font-size: 24px;
+            color: #4f46e5;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .loading-subtext {
+            color: #64748b;
+            font-size: 16px;
+        }
+        
+        .error-container {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px;
+            text-align: center;
+        }
+        
+        .error-title {
+            color: #dc2626;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .error-message {
+            color: #7f1d1d;
+            margin-bottom: 15px;
+        }
+        
+        .retry-button {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .retry-button:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+    <div id="root">
+        <div class="loading-container">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">DermaScan AI</div>
+            <div class="loading-subtext">Učitavanje aplikacije...</div>
+        </div>
+    </div>
+    
+    <script>
+        // Provjeri da li je React aplikacija dostupna
+        function checkReactApp() {
+            // Pokušaj pristupiti React aplikaciji
+            fetch('http://localhost:3000')
+                .then(response => {
+                    if (response.ok) {
+                        // React aplikacija je dostupna, preusmjeri na nju
+                        window.location.href = 'http://localhost:3000';
+                    } else {
+                        throw new Error('React aplikacija nije dostupna');
+                    }
+                })
+                .catch(error => {
+                    console.log('React aplikacija nije dostupna, prikazujem fallback');
+                    showFallbackMessage();
+                });
+        }
+        
+        function showFallbackMessage() {
+            const root = document.getElementById('root');
+            root.innerHTML = `
+                <div class="error-container">
+                    <div class="error-title">React aplikacija nije dostupna</div>
+                    <div class="error-message">
+                        Frontend server nije pokrenut. Molimo pokrenite React aplikaciju u zasebnom terminalu:
+                        <br><br>
+                        <code>cd frontend && npm start</code>
+                    </div>
+                    <button class="retry-button" onclick="checkReactApp()">Pokušaj ponovno</button>
+                </div>
+            `;
+        }
+        
+        // Provjeri status svakih 5 sekundi
+        setInterval(checkReactApp, 5000);
+        
+        // Prva provjera nakon 2 sekunde
+        setTimeout(checkReactApp, 2000);
+    </script>
+</body>
+</html>
